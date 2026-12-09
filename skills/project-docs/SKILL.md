@@ -9,7 +9,7 @@ Helps create and keep up to date the full documentation set of a software projec
 
 ## Target structure
 
-Use this as a map of possible documents for a full documentation request, not a mandate to create them all in a single-file request:
+Every project this skill manages should converge toward this layout:
 
 ```
 mi-proyecto/
@@ -26,14 +26,15 @@ mi-proyecto/
     └── (OpenAPI + Scalar servido desde la API en /docs)
 ```
 
-Read an existing target before editing it; never replace existing instructions or decisions blindly. Create a missing document only if the user requested it or explicitly requested the full documentation set. For other missing docs, report the gap and offer to create them separately.
+If the project already has some of these files, read them first and update in place — don't blindly overwrite. If a file is missing, create it following the matching template below.
 
 ## Workflow
 
-1. **Decide the requested scope before opening templates.** For a named document ("actualiza el CHANGELOG"), edit that document only. Read related files as evidence when needed, but reading them does not authorize editing or creating them. If a fact directly affects another existing doc, report the suggested change and ask before editing it, unless the user also requested consistency across docs. For "documenta mi proyecto" or "actualiza toda la documentación", survey the whole map and create or update applicable documents; skip `DESIGN.md` without UI and only set up API docs when explicitly requested (it changes application code/dependencies).
-2. **Read selectively.** Read each existing target in full and the sources needed to verify it (`AGENTS.md` if it governs your edits, `MEMORY.md` for current decisions, PRD for roadmap IDs, code/config for commands, routes and tokens). In a full-set request, survey the root and `docs/` and read all existing target docs. If sources disagree (e.g. roadmap says a flow is done but code lacks it), do not silently choose a winner: flag the discrepancy and do not mark the claim verified.
-3. **Write only the requested or explicitly approved files.** Use the matching reference template, preserving existing durable rules and the project's own conventions. Keep `AGENTS.md` around 30-40 lines and `MEMORY.md` around 50; compress duplicates, but do not delete user rules to meet a line target. Read a template only when creating/updating its document, not for an unrelated file.
-4. **Report** created vs. updated files, unverified facts, conflicting sources and optional follow-up changes in other documents.
+1. **Survey what exists.** List the project root and `docs/` to see which files are already there. Read any existing `AGENTS.md`/`MEMORY.md`/`CHANGELOG.md`/`README.md`/`roadmap.md`/`docs/prd.md`/`docs/architecture.md` in full — they're short by design.
+2. **Figure out scope.** If the user names a specific file ("actualiza el CHANGELOG"), focus there, but still check whether that change should ripple into `MEMORY.md` or `AGENTS.md` (see the propagation rule below). If the user says something general like "documenta mi proyecto" or "actualiza la documentación", go through every file in the structure above.
+3. **Gather the facts** you need from the codebase itself (package manifests, entry points, scripts, routes, recent commits) rather than guessing. Don't invent commands, stack details, or endpoints — verify them by reading the code or config files.
+4. **Write or update each file** using the matching reference template. Keep the strict length limits on `AGENTS.md` (~30-40 lines) and `MEMORY.md` (~50 lines) — these are load-bearing constraints, not suggestions, because agents re-read these files every session and bloated versions stop being useful.
+5. **Report back** which files were created vs. updated, and flag anything you couldn't verify (e.g. "no encontré un comando de test, confirmalo").
 
 ## The documents
 
@@ -43,7 +44,7 @@ Answers "what is this and how do I run it" for a human. See `references/readme-t
 
 ### AGENTS.md
 
-Instructions for coding agents working in this repo. See `references/agents-template.md` for the exact sections and ordering. Hard limit: ~30-40 lines total. If it's already longer, compress repetition rather than discard user instructions. If transient notes belong in `MEMORY.md`, move them only when that document is in scope; otherwise propose the move.
+Instructions for coding agents working in this repo. See `references/agents-template.md` for the exact sections and ordering. Hard limit: ~30-40 lines total. If it's already longer, your job when updating it is as much about _trimming_ as adding — move anything that reads like a transient decision or an in-progress note into `MEMORY.md` instead, and keep only durable rules here.
 
 In the template's "Reglas de dominio / trampas conocidas" section, write only the 2-3 business rules that are easy to break when programming, one line each. Do not add pointers to `docs/prd.md` or `roadmap.md` to `AGENTS.md`: its only reference to project docs stays the one to `MEMORY.md` in the "Memoria" section. If the project has no defined business rules yet, keep the section minimal and don't invent rules.
 
@@ -64,7 +65,7 @@ Session-to-session memory: what's true right now, why key decisions were made, w
   - No guardes nunca datos sensibles (claves, tokens, datos personales).
   ```
 - `AGENTS.md`'s "Límites" section must include `✅ Siempre: actualizar MEMORY.md al terminar cada tarea.`
-- **Propagation rule**: `MEMORY.md` holds things that are true _for now_ — current state, decisions with their reasoning, lessons learned, next steps. `AGENTS.md` holds things that are true _always_ — permanent rules, conventions, stack, limits. When something in `MEMORY.md` becomes a standing rule, check whether it should be promoted. If both documents are in scope, move it to `AGENTS.md` and remove it from `MEMORY.md` in the same change. If `AGENTS.md` is out of scope, propose the promotion and keep the decision in `MEMORY.md` until approved; otherwise the rule would be lost.
+- **Propagation rule**: `MEMORY.md` holds things that are true _for now_ — current state, decisions with their reasoning, lessons learned, next steps. `AGENTS.md` holds things that are true _always_ — permanent rules, conventions, stack, limits. When something in `MEMORY.md` stops being a one-off decision and becomes a standing rule (e.g. "we decided to never use X" turns into "never use X, period"), move it up into `AGENTS.md` and remove it from `MEMORY.md`. When updating either file, always check whether this promotion should happen.
 - Never write secrets, tokens, or personal data into either file.
 
 ### Where each kind of information lives
@@ -90,7 +91,7 @@ Rules:
 - **Funcionalidades** are one line each with a stable ID (`F-XX`). No priority or phase columns: the roadmap orders them and references them by ID.
 - **Fuera de alcance** is the counterpart of the features list; there is no "Incluye" section.
 - **Reglas de negocio** only holds what can't be deduced from the code. There is no glossary section: ambiguous terms go in one line there.
-- **Pendientes** only holds what is still open. When one is resolved, record it as a business rule here if appropriate; if it belongs in `MEMORY.md` and that file is out of scope, propose the move rather than silently changing another file.
+- **Pendientes** only holds what is still open. When one is resolved, turn it into a business rule or a decision in `MEMORY.md` and delete it here.
 - The PRD never mentions phases or status. Only `roadmap.md` points to the PRD, by ID.
 - Never mention agents, skills, tools or review steps in the PRD.
 
@@ -103,11 +104,11 @@ Rules:
 - **Phase 0 is foundations** (scaffold, environment, linter, base tests) and is the only phase without a usable result.
 - **Every other phase is a vertical slice**: its `Resultado funcional` is written in first person and must be something the user can run and try. If it reads "tengo el módulo X", the phase is cut by layer: re-slice it. Tasks go through every layer the result needs.
 - **Only three blocks per phase**: `Resultado funcional`, `Tareas`, `Criterios de cierre`. No risks, objective, per-phase out-of-scope or "Hecho cuando" blocks, to keep the file light.
-- **Closure criteria** are only the conditions the phase must meet to be closed. The first one is always the end-to-end flow with exact steps or commands; the generic rules (lint, tests, build) live once in `Reglas de cierre` and are not repeated per phase.
-- **Detail only where it's needed**: the phase in progress is fully detailed; closed phases are compressed to one or two lines; future phases get one line and are expanded when they start.
+- **Closure criteria** are only the conditions the phase must meet to be closed. In Phase 0, the first criterion verifies the bootstrap path with exact, project-verified commands (set up, run checks, and start the app as applicable); it is not a product-feature flow. In every later phase, the first criterion is the user's end-to-end functional flow with exact steps. Generic rules (lint, tests, build) live once in `Reglas de cierre` and are not repeated per phase.
+- **Detail only where it's needed**: when creating the initial roadmap, Phase 0 is the active phase and gets full tasks and closure criteria; all later phases get one line each with their name and functional result. When a phase closes, compress it to one or two lines and fully detail the next active phase.
 - **Markable**: tasks and criteria use `[ ]`/`[x]`. A phase's `Estado` becomes ✅ when all its criteria and the `Reglas de cierre` are met.
 - `Entrega` references the PRD's `F-XX` IDs. The roadmap is the only place where phase state and the feature-to-phase mapping live; don't duplicate phase status in `MEMORY.md`.
-- If the user hasn't defined phases, propose a vertical-slice split from the PRD's features and flag it in the report as "propuesta, confirmar".
+- Define the phases yourself, as vertical slices, from the PRD's features and `docs/architecture.md`. Don't ask for confirmation and don't flag them as proposals. Stop and ask only when a decision truly can't be derived from the PRD and the architecture (an unforeseen decision).
 - Never write steps about reviews, QA, agents, skills or tools in the roadmap: how the work is reviewed is the user's decision.
 - Keep it light: ~60-100 lines.
 
@@ -134,7 +135,7 @@ Answers "how is this built" — components, data flow, key design decisions and 
 
 ### docs/plans/
 
-When asked to retain a plan for a non-trivial task (a multi-step implementation plan, migration or refactor), save it here as its own file instead of only leaving it in chat. Create the directory if it doesn't exist. Name files `YYYY-MM-DD-short-slug.md` (e.g. `2026-10-03-add-payment-webhook.md`) so they sort chronologically. Each plan file should be self-contained: goal, approach, steps, open questions. Don't delete old plans after they're done — they're a historical record; if the project wants a "done" marker, add a one-line status note at the top of the file instead of removing it.
+When an agent produces a plan for a non-trivial task (a multi-step implementation plan, a migration plan, a refactor plan), save it here as its own file instead of only leaving it in chat. Create the directory if it doesn't exist. Name files `YYYY-MM-DD-short-slug.md` (e.g. `2026-10-03-add-payment-webhook.md`) so they sort chronologically. Each plan file should be self-contained: goal, approach, steps, open questions. Don't delete old plans after they're done — they're a historical record; if the project wants a "done" marker, add a one-line status note at the top of the file instead of removing it.
 
 ### API docs — OpenAPI + Scalar
 
@@ -144,8 +145,19 @@ These are **not** a static markdown file — they're served live from the API, t
 2. If the spec exists but isn't served via Scalar yet, wire up the Scalar middleware/handler for the project's framework (Scalar has official integrations for most common backend frameworks — check current package names/APIs rather than assuming, since this ecosystem moves fast) and mount it at `/docs`.
 3. If no spec exists yet, generate one from the existing routes/handlers (most frameworks have a library that derives OpenAPI from route definitions/types — prefer that over hand-writing YAML) before wiring up Scalar.
 4. Never hand-maintain a giant static OpenAPI YAML by hand if the framework can derive it from code — that drifts out of sync immediately. Prefer code-first generation.
-5. If `README.md` is also in scope, note the `/docs` URL there; otherwise suggest that follow-up in the report.
+5. Note the `/docs` URL in `README.md` once it's set up, so humans know where to find it.
 
-## Before finishing
+## Checklist before finishing
 
-Check **only the files in scope** against their document rules above. Never mark a command, phase, design token or endpoint as verified without evidence; report gaps instead. Check every changed file for secrets, tokens and personal data. In a full-set request, also check cross-document links and PRD `F-XX` IDs against roadmap deliveries. For a single-file request, report discrepancies elsewhere without editing those files.
+- [ ] `AGENTS.md` is ≤ ~40 lines and has a "Memoria" section pointing at `MEMORY.md`
+- [ ] `AGENTS.md`'s "Reglas de dominio / trampas conocidas" holds only 2-3 rules that are easy to break when programming, and `AGENTS.md` has no pointers to `docs/prd.md` or `roadmap.md`
+- [ ] `MEMORY.md` is ≤ ~50 lines and nothing permanent is stranded there that belongs in `AGENTS.md`
+- [ ] `README.md` commands were verified against actual project config, not assumed
+- [ ] `CHANGELOG.md` follows Keep a Changelog format with an `Unreleased` section
+- [ ] `DESIGN.md` (only if the project has a UI) is at the project root, its tokens match the real code, sections follow the canonical order and `npx @google/design.md lint DESIGN.md` reports no errors
+- [ ] `docs/architecture.md` reflects the current structure, not a stale one
+- [ ] `docs/prd.md` has its six sections (~30-60 lines), no phases, status or tech details, and its `F-XX` IDs match those referenced in `roadmap.md`
+- [ ] `roadmap.md` has the closure rules, the summary table and only the phase in progress in detail; every phase after 0 has a `Resultado funcional` the user can run; closed phases are compressed
+- [ ] Neither `docs/prd.md` nor `roadmap.md` mentions agents, skills, tools or review/QA steps
+- [ ] New agent plans are saved under `docs/plans/` with a dated filename
+- [ ] Nothing sensitive (keys, tokens, personal data) was written into any doc

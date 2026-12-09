@@ -16,35 +16,35 @@ Responde "en qué orden se construye y cuándo se cierra cada fase". Vive en la 
 
 ## Resumen de fases
 
-| Fase | Nombre    | Estado | Entrega    | Resultado funcional         |
-| :--: | --------- | :----: | ---------- | --------------------------- |
-|  0   | Cimientos |   ✅   | —          | Entorno y estructura listos |
-|  1   | [nombre]  |   🔄   | F-01, F-02 | Puedo ...                   |
-|  2   | [nombre]  |   ⬜   | F-03       | Puedo ...                   |
+| Fase | Nombre    | Estado | Entrega    | Resultado funcional                       |
+| :--: | --------- | :----: | ---------- | ----------------------------------------- |
+|  0   | Cimientos |   🔄   | —          | Preparación; todavía sin resultado usable |
+|  1   | [nombre]  |   ⬜   | F-01, F-02 | Puedo [acción concreta del usuario]       |
+|  2   | [nombre]  |   ⬜   | F-03       | Puedo [otra acción concreta del usuario]  |
 
-## Fase 0 ✅ Cimientos
+## Fase 0 🔄 Cimientos
 
-## Fase 1 🔄 [nombre]
-
-**Resultado funcional:** al terminar puedo [acción concreta del usuario].
+**Resultado funcional:** No aplica; esta fase prepara la base y no entrega una funcionalidad usable.
 
 **Tareas**
 
-- [ ] ...
-- [ ] ...
+- [ ] [Preparar el entorno y el scaffold definidos para el proyecto]
+- [ ] [Configurar lint, typecheck y tests base que correspondan]
 
 **Criterios de cierre**
 
-- [ ] Funciona de punta a punta: [flujo con pasos o comandos exactos]
-- [ ] [regla específica de esta fase]
+- [ ] Bootstrap verificado de punta a punta: [comandos reales para preparar, ejecutar comprobaciones y arrancar la aplicación, según aplique]
+- [ ] [Criterio adicional de cimientos, verificable]
 
-## Fase 2 ⬜ [nombre]
+## Fase 1 ⬜ [nombre] — Puedo [acción concreta del usuario]
 
-Una línea. Tareas y criterios se escriben cuando le toca.
+## Fase 2 ⬜ [nombre] — Puedo [otra acción concreta del usuario]
 ```
 
 ## Al adaptar la plantilla
 
-- Nunca marques ✅ por casillas prellenadas o por una afirmación no verificada: exige evidencia del flujo de punta a punta y de las reglas comunes antes de cerrar la fase.
+- Al crear el roadmap inicial, Fase 0 es la activa (`🔄`) y lleva las tareas y criterios detallados; las fases posteriores quedan en una línea con nombre y resultado funcional. No copies estados como si el ejemplo fuera un proyecto ya iniciado.
+- En Fase 0, verifica el bootstrap con comandos reales del proyecto; no exijas un flujo de producto que todavía no existe ni inventes comandos.
+- En fases posteriores, nunca marques ✅ por casillas prellenadas o afirmaciones no verificadas: exige evidencia del flujo funcional de punta a punta y de las reglas comunes.
 - Si `Resultado funcional` dice «tengo el módulo X» y no «puedo hacer X», redivide la fase: está cortada por capa y no entrega una experiencia usable.
-- No supongas que Fase 0 está cerrada porque el ejemplo muestra ✅; verifica su entorno y las reglas de cierre antes de conservar ese estado.
+- Cuando se cierra una fase, comprímela a una o dos líneas y desarrolla tareas y criterios de la siguiente fase activa.
