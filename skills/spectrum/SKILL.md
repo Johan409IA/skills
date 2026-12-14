@@ -75,7 +75,15 @@ Keep this as a lightweight alignment aid, not a long design-spec round trip. If 
 
 ### 6. Verify and report
 
-Run the most relevant checks available for the changed surface: project lint/typecheck/tests as appropriate, then use the project's browser-testing workflow if available for visual behavior and responsive layout. Check the first viewport, narrow layout, key interactions, and reduced-motion behavior when the change includes motion. Don't claim checks you did not run.
+Before using a browser or other visual tool, do a **code-level consistency pass** on the changed components. This pass is mandatory and needs no external tool:
+
+- Identify how light and dark themes are selected (`data-theme`, classes, media queries, or tokens); trace the foreground, surface, muted, border, and accent roles in both themes. Check for stale hard-coded colors or opacity that only works in one theme.
+- Inspect icons in both themes: verify SVG `fill`/`stroke`, CSS masks, opacity, and surrounding surface use the correct theme-aware color. Prefer existing semantic tokens or `currentColor` where appropriate; don't alter the user's original asset unnecessarily.
+- Inspect form controls in both themes, especially the closed `select`, selected value, chevron, and opened options list. Check option text against its background, plus selected, hover, focus, placeholder, and disabled states. Don't assume the trigger's styling also fixes the popup list.
+- Check visible labels, helper text, separators, and focus indicators around those controls. Correct mismatches at the token/component source so every instance benefits.
+- Native select popups may be partly controlled by the browser or operating system. Inspect the project's authored `select`/`option` styles and `color-scheme`; don't promise identical cross-platform rendering or replace a native control with a custom one without a product need. If the popup cannot be verified from source alone, state that limitation rather than claiming visual verification.
+
+Then run the most relevant checks available for the changed surface: project lint/typecheck/tests as appropriate, followed by the project's browser-testing workflow if available for visual behavior and responsive layout. Check the first viewport, narrow layout, key interactions, and reduced-motion behavior when the change includes motion. Don't claim checks you did not run.
 
 In the final response, briefly state the selected direction, how user assets/project conventions were handled, what changed, and the validation run. Mention any unavailable assets or meaningful compromises.
 
@@ -87,4 +95,5 @@ In the final response, briefly state the selected direction, how user assets/pro
 - NEVER ignore existing user assets or replace them with generated lookalikes; that erases brand identity and can misrepresent the product.
 - NEVER add motion, canvas, shader, audio, or hover-only behavior just because the reference has it; include an effect only when it improves comprehension or supports the chosen direction.
 - NEVER sacrifice contrast, keyboard access, touch usability, or reduced-motion support for visual fidelity.
+- NEVER leave icons or select-option text with colors that only contrast in one theme; the open options list and its selected/focus states count as part of the control, not browser chrome to ignore.
 - NEVER change routes, business logic, data contracts, or unrelated components during a visual redesign.
