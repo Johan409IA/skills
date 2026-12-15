@@ -9,7 +9,7 @@ Colección personal de skills para agentes de código, organizadas para poder in
 | [`design-reference-implementer`](skills/design-reference-implementer/SKILL.md) | Rediseña una interfaz o componente completo a partir de una referencia visual. Propone una especificación breve que el usuario aprueba antes de implementar y verifica el resultado con el flujo de navegador del proyecto. |
 | [`grill-me-remix`](skills/grill-me-remix/SKILL.md)                             | Conduce entrevistas priorizadas para definir o validar ideas, proyectos, funcionalidades, arquitectura y decisiones. Clasifica preguntas P0/P1/P2 y puede guardar `interview-decisions.md` para retomar la definición.      |
 | [`project-docs`](skills/project-docs/SKILL.md)                                 | Crea y mantiene documentación coherente del proyecto: instrucciones y memoria para agentes, PRD, roadmap, changelog, diseño, arquitectura, planes y documentación de API.                                                   |
-| [`spectrum`](skills/spectrum/SKILL.md)                                         | Recomienda y aplica direcciones visuales para landing pages y aplicaciones web, tomando en cuenta preferencias, assets y convenciones del proyecto. Incluye un catálogo de 22 estilos con prompts y ejemplos.               |
+| [`spectrum`](skills/spectrum/SKILL.md)                                         | Recomienda y aplica direcciones visuales para landing pages y aplicaciones web, tomando en cuenta preferencias, assets y convenciones del proyecto. Incluye un catálogo de 41 estilos con prompts y ejemplos.               |
 
 ### ¿Qué skill de diseño elegir?
 

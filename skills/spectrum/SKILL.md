@@ -41,12 +41,13 @@ Choose through this branch:
 
 ### 3. Load style references selectively
 
-The original prompts and standalone HTML demonstrations live in `references/preferences/examples/`.
+The paired original prompts and standalone HTML implementations live in `references/preferences/examples/`.
 
-- For a style the user named or selected, **read its matching `.txt` before writing the design direction**. It contains the original brief, visual description, techniques, and interaction model.
-- When implementation needs a specific visual technique, inspect only the relevant parts of that style's matching `.html`; large examples can be read by relevant line ranges. Do not load every example.
-- The catalog is enough for initial comparison. Do not read all prompts or demos just to make a shortlist.
-- Use examples to understand visual decisions and feasible techniques, not as drop-in source code. Rewrite for the project's components, framework, content, and requirements.
+- The catalog is enough for initial comparison. Do not load every prompt or demo just to make a shortlist.
+- For a style the user named or selected, **read its matching `.txt` in full before writing the design direction**. Treat its prompt as the design brief—not just a mood reference. Extract its composition, section structure, palette, typography, visual motifs, signature details, interactions, responsive behavior, and reduced-motion treatment. Separate these from fictional content and standalone-demo restrictions.
+- **Before implementing that style, inspect its matching `.html` as the implementation reference.** Use its outline and relevant line ranges to trace the page hierarchy, visual details, component markup, styling, interaction/state logic, responsive layout, and motion choices that correspond to the prompt. For a large demo, inspect every relevant section/state being adapted; don't stop at the first viewport or one isolated technique. Do not load unrelated demos.
+- Before coding, make a short mapping from the prompt to the project: each distinctive design element or interaction → the existing page/component where it belongs → implement, adapt, or omit with a brief reason. Use the HTML to guide how to realize those elements in the project's stack.
+- Use the HTML as a concrete design and implementation reference, not as a drop-in page. Preserve its visual signature and important details where they fit; translate markup, CSS/SVG/Canvas techniques, and interactions into the project's framework, components, content, and conventions. Do not reduce the chosen style to only its colors and fonts.
 
 The source prompts include collection-wide constraints for standalone, offline HTML demos. **Do not inherit those constraints automatically**: inline-only CSS/JS, no dependencies, no network resources, fictional sample data, and single-file delivery apply only when the user independently requests them. In an application, use its existing stack and real content.
 
@@ -65,6 +66,7 @@ Keep this as a lightweight alignment aid, not a long design-spec round trip. If 
 
 ### 5. Adapt and implement
 
+- Implement the prompt-to-project mapping: carry over the selected style's defining composition, motifs, and relevant interactions—not just its palette—while adapting sections and behavior to the product's real tasks. If a defining feature cannot fit, adapt it to an equivalent or omit it with a reason.
 - Map the direction onto existing tokens and components first. Extend the established token system in its existing home; do not scatter new literals or create a parallel design system.
 - Preserve routes, data, copy meaning, forms, and interaction behavior. Restyle them; do not silently remove functional UI to make the reference easier to imitate.
 - Use the user's actual assets where they fit. Preserve aspect ratio and intended cropping. If an asset is missing, ask only when it is essential; otherwise use a restrained, clearly intentional fallback made with the project's existing capabilities.
